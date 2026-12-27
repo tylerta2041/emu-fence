@@ -2,9 +2,11 @@
 
 In 1932, Australia sent soldiers with machine guns to keep emus off its farmland. The emus won. This project looks at the alternative: a fence that stops an emu without injuring it.
 
-**Status:** in progress. The impact analysis, design comparison, and a first pass at damping are done. Contact injury, a sourced injury limit, and CAD are next. This is a paper design: nothing has been built or tested.
+**Status:** in progress. The impact analysis, damping, and a CAD model of one section are done on paper. Rebound, contact injury, and a sourced injury limit are still open. This is a paper design: nothing has been built or tested.
 
-**Main finding so far:** a fence made of straight, untensioned wire has to give at least 3.67 m to stay under 10 g. Plain steel wire would need posts about 73 m apart to survive that, so it isn't practical. Steel wire with garage door springs and friction clamps at the posts works on paper at 10 m spacing. With 6 wires loaded, it peaks at about 8 to 10 g for emus from 30 to 60 kg, but still throws them back at about 20 mph.
+**Main finding so far:** a fence made of straight, untensioned wire has to give at least 3.67 m to stay under 10 g. Plain steel wire would need posts about 73 m apart to survive that, so it isn't practical. Steel wire with garage door springs and friction clamps at the posts works on paper at 10 m spacing. The final layout peaks at about 8 to 10 g for emus from about 35 to 60 kg, but still throws them back at up to about 20 mph.
+
+![CAD model of one fence section](figures/fig6_fence_section.png)
 
 ## The problem
 
@@ -199,13 +201,58 @@ The same setup, 6 wires and 100 N per spring, also holds for lighter adults:
 
 **Takeaway:** with 6 wires and 100 N of friction per spring, the fence stays under 10 g for emus from 30 to 60 kg on paper. The margin at 30 kg is very thin. Rebound is lower, but still about 20 mph, so it isn't solved.
 
+## Step 9: fence layout and CAD
+
+![CAD model of one fence section](figures/fig6_fence_section.png)
+
+*Figure 6. One 10 m section, modeled in Onshape and seen from the side the emu hits. The gray panels stand in for mesh.*
+
+| Part | Size | Basis |
+|---|---|---|
+| Posts | 10 m apart, 0.2 m diameter, 2.0 m above ground and 0.9 m below | [Queensland's emu farming code](https://www.detsi.qld.gov.au/_global/policy-register/policy-register-pdf?getdoc=1967&name=cp-wl-emu.pdf): fence at least 1.9 m tall, line posts at most 10 m apart, timber strainer posts at least 200 mm across and 900 mm deep |
+| Wires | 9 wires, 0.083 m apart, from 0.49 to 1.15 m high | Centered on the emu's mass, see below. The 2.5 mm diameter is assumed. |
+| Springs | 27 in (0.686 m) at rest, one at each end of every wire | [Supplier listing](https://americandoorsupply.com/collections/garage-door-extension-springs). The 38 mm diameter is assumed. |
+| Webbing | 50 mm wide, on the emu's side of each wire | Assumed |
+| Mesh | Ground to 0.48 m, and 1.16 to 2.0 m | Assumed. Meant to catch the legs, neck, and head. |
+
+**Wire height.** An [emu running model](https://www.biorxiv.org/content/10.1101/2024.01.17.575928v1.full) built from one 38 kg bird gives a hip height of 0.84 m, with the center of mass of the torso, head, and neck about 2 cm below the hips. The wires are centered at 0.82 m, so the push lands near the center of mass.
+
+**Wire spacing.** An emu body is assumed to be 0.5 m tall. At 0.083 m spacing, a body that size loads 6 or 7 wires wherever it lands in the band.
+
+### Friction clamp
+
+![Friction clamps on one post](figures/fig7_friction_clamp.png)
+
+*Figure 7. The back of one post. Each spring (gray) has a strap (black) running beside it, squeezed between two pads.*
+
+As a spring stretches, its strap slides through the pads. A strap was chosen over a rod because it bends with the wire, and its spare 1.22 m can fold behind the post. Both pads rub, so with clamp squeeze $N$ and friction coefficient $\mu$:
+
+```math
+f = 2\mu N
+```
+
+Step 8 picked 100 N of friction. A clamp set to exactly that when dry would lose friction in the rain, so the squeeze is sized for wet pads instead. A squeeze of 250 N gives 100 N wet ($\mu = 0.2$) and 150 N dry ($\mu = 0.3$). Both coefficients are assumed.
+
+| Emu | 6 wires, wet | 6 wires, dry | 7 wires, wet | 7 wires, dry |
+|---|---|---|---|---|
+| 30 kg | 9.9 g | 9.8 g | **10.4 g** | **10.2 g** |
+| 36 kg | 9.4 g | 9.3 g | 9.9 g | 9.7 g |
+| 40 kg | 9.2 g | 9.0 g | 9.6 g | 9.4 g |
+| 60 kg | 8.1 g | 8.0 g | 8.5 g | 8.4 g |
+
+Spring stretch stays within the 1.22 m limit in every case. The largest is 1.15 m. Rebound is about 11 to 21 mph, and the fence can be left with up to 1.7 m of sag. It also needs about 3.6 m of clear space behind it.
+
+**Takeaway:** on paper, this layout keeps emus from about 35 to 60 kg under 10 g, wet or dry. Lighter birds that load 7 wires go slightly over.
+
+**Not in the model yet:** the plate joining each strap to its wire, the spare strap, the clamp's bolts, and how the mesh attaches.
+
 ## Would it actually be safe for the emu?
 
 Not proven. Staying under 10 g only covers how quickly the emu stops. Open problems:
 
-- **Rebound.** Even with the friction clamps, the fence throws the emu back at about 20 mph.
-- **Repeat hits.** The clamps can leave up to 1.4 m of sag. A second hit on a loose fence hasn't been analyzed.
-- **Contact pressure.** Thin wire puts the force on a small area and could cut or tangle the bird. Mesh or wide webbing would spread the load.
+- **Rebound.** Even with the friction clamps, the fence throws the emu back at up to about 20 mph.
+- **Repeat hits.** The clamps can leave up to 1.7 m of sag. A second hit on a loose fence hasn't been analyzed.
+- **Contact pressure.** Thin wire could cut or tangle the bird. The webbing spreads the load, but the pressure on the bird hasn't been calculated.
 - **Uneven loading.** The check assumes every wire shares the hit equally. A real emu would load some wires more than others.
 - **Spring speed.** Garage door springs are made for slow, repeated motion, not a 13.4 m/s impact.
 
@@ -219,7 +266,9 @@ Not proven. Staying under 10 g only covers how quickly the emu stops. Open probl
 - The posts are rigid, and the wire starts straight with no pre-tension.
 - In Step 6, the steel wire doesn't stretch, the springs are linear and start slack, and wire and spring mass are ignored.
 - In Step 8, friction is constant. A real clamp could grab harder at first or slip unevenly.
-- Emus lighter than about 30 kg, such as young birds, would go over 10 g.
+- Emus lighter than about 30 to 35 kg, such as young birds, would go over 10 g, depending on how many wires they load.
+- The mass of the wires, webbing, and mesh is ignored. It would add to the force at first contact.
+- The mesh is assumed to move with the wires and carry no load.
 - The cubic wire model is a small-angle approximation, so it's less accurate at close post spacing.
 
 ## Next steps
@@ -231,6 +280,7 @@ Not proven. Staying under 10 g only covers how quickly the emu stops. Open probl
 - [x] Check a range of emu weights and deceleration limits
 - [x] Add friction damping (first pass)
 - [ ] Reduce rebound and sag further
-- [ ] Replace bare wire with mesh or webbing
+- [x] Cover the bare wire with webbing and add mesh (layout only)
+- [ ] Check contact pressure from the webbing
 - [ ] Find a sourced injury limit to replace the 10 g placeholder
-- [ ] CAD model of one fence section
+- [x] CAD model of one fence section

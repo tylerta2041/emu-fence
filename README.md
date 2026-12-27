@@ -2,7 +2,7 @@
 
 In 1932, Australia sent soldiers with machine guns to keep emus off its farmland. The emus won. This project looks at the alternative: a fence that stops an emu without injuring it.
 
-**Status:** in progress. The impact requirement, wire stretch, and wire tension checks are done. A better wire model, design comparison, and CAD are next.
+**Status:** in progress. The first pass (Results 1 to 3) used a linear spring. Result 4 shows that model was too optimistic, so Figures 2 and 3 are being redone with the corrected number.
 
 ## The problem
 
@@ -34,7 +34,7 @@ A rigid fence stops an emu over a very short distance, which means a very high f
 | 2 m | 3,600 N | ~9 g |
 | 3 m | 2,400 N | ~6 g |
 
-**Design requirement:** at least 1.84 m of stretch, with an effective stiffness of about 2,100 N/m or lower.
+**First-pass requirement:** at least 1.84 m of stretch, with an effective stiffness of about 2,100 N/m or lower. Result 4 corrects this.
 
 ## Result 2: how much the wire must stretch
 
@@ -70,10 +70,25 @@ At full deflection the wire forms a wide, shallow V. Only a small part of its te
 
 **Takeaway:** close posts stretch the wire too much, and far posts pull it too hard. At the shortest spacing where steel springs back, the wire carries about five times the impact force. This is the total, so it would be shared if several wires take the hit.
 
+## Result 4: correcting the model
+
+Results 1 to 3 treat the fence as a linear spring. A straight wire with no pre-tension doesn't behave that way. It barely resists at first, then stiffens quickly, and for small angles its sideways force grows with the cube of deflection:
+
+| Model | Force | Energy absorbed | Peak force |
+|---|---|---|---|
+| Linear spring | F = kx | ½kx² | 2E/x = 7200/x |
+| Straight wire | F ≈ cx³ | ¼cx⁴ | 4E/x = 14400/x |
+
+![Ideal spring vs. real wire](figures/fig4_spring_vs_real_wire.png)
+
+*Figure 4. Peak force for an ideal spring and a straight wire absorbing the same 3,600 J. Staying under the assumed 10 g limit takes 3.67 m of deflection with the wire, not 1.84 m.*
+
+**Takeaway:** for the same deflection, the wire doubles the peak force. **Corrected requirement: at least 3.67 m of deflection** for a fence made of straight, untensioned wire. Pre-tension or a stretchier material could bring this down.
+
 ## Assumptions and limitations
 
 - The emu hits the fence head-on at full speed. This is the worst case.
-- The fence behaves as an ideal linear spring (Hooke's law). A real wire pushed sideways gets stiffer as it deflects, so its peak force would be higher than this model predicts.
+- Results 1 to 3 assume an ideal linear spring (Hooke's law). Result 4 replaces it with a straight elastic wire, using a small-angle approximation.
 - The 10 g limit is a placeholder, not a measured injury threshold.
 - The 0.5% steel limit is a rough estimate. It depends on the wire and will be replaced with a datasheet value.
 - The posts are rigid, and the wire starts straight with no pre-tension.
@@ -82,6 +97,7 @@ At full deflection the wire forms a wide, shallow V. Only a small part of its te
 
 - [x] Wire stretch vs. post spacing
 - [x] Wire tension at impact
-- [ ] Replace the linear spring with a real wire model
+- [x] Replace the linear spring with a real wire model
+- [ ] Redo Figures 2 and 3 with 3.67 m of deflection
 - [ ] Compare three fence designs
 - [ ] CAD model of one fence section

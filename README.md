@@ -242,7 +242,7 @@ Step 8 set a target of at least 100 N of friction. A clamp set to exactly that w
 | 40 kg | 9.2 g | 9.0 g | 9.6 g | 9.4 g |
 | 60 kg | 8.1 g | 8.0 g | 8.5 g | 8.4 g |
 
-These numbers can be reproduced with [`fence.py`](fence.py).
+These numbers, and the rebound speeds below, can be reproduced with [`fence.py`](fence.py).
 
 Spring stretch stays within the 1.22 m limit in every case. The largest is 1.15 m. Rebound is about 11 to 21 mph, and the fence can be left with up to 1.7 m of sag. It also needs about 3.6 m of clear space behind it.
 

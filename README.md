@@ -186,7 +186,7 @@ v_{\text{rebound}} = v \cdot \frac{\sqrt{f^2 + 2ke} - 2f}{\sqrt{2ke}}
 | 200 N | 8.9 g | 10 mph | 0.99 m | 8.0 g | 14 mph | up to 2.0 m |
 | 300 N | 8.9 g | 2 mph | 0.86 m | 7.9 g | 6 mph | up to 2.5 m |
 
-Friction lowers the peak force here, even though it adds tension. It absorbs energy at impact, so the fence deflects less, the wire stays at a lower angle, and less of its pull points at the emu. This stops being true if the clamp is too tight: at about 800 N, the 40 kg emu is over 10 g again.
+Friction lowers the peak force here, even though it adds tension. It absorbs energy starting at impact, so the fence deflects less, the wire stays at a lower angle, and less of its pull points at the emu. This stops being true if the clamp is too tight: at about 800 N, the 40 kg emu is over 10 g again.
 
 **Target: at least 100 N of friction per spring.** This is the drag on the strap, not how hard the clamp squeezes. Step 9 sets the squeeze at 250 N, which gives 100 N of friction when wet and 150 N when dry. More friction would cut the rebound further, but the springs can't pull back through the clamp once their force drops below $f$, so the fence is left loose. 100 N keeps the sag low while leaving some margin on spring stretch.
 

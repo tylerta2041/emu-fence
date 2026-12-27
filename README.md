@@ -2,7 +2,7 @@
 
 In 1932, Australia sent soldiers with machine guns to keep emus off its farmland. The emus won. This project looks at the alternative: a fence that stops an emu without injuring it.
 
-**Status:** in progress. The impact requirement is done. Wire, post spacing, and CAD are next.
+**Status:** in progress. The impact requirement and the wire stretch check are done. Wire tension, design comparison, and CAD are next.
 
 ## The problem
 
@@ -21,7 +21,7 @@ A rigid fence stops an emu over a very short distance, which means a very high f
 3. Peak force: F = kx
 4. Combining the two, k cancels: **F = 7200 / x**
 
-## Result
+## Result 1: how far the fence must give
 
 ![Peak force vs. max stretch](figures/fig1_peak_force_vs_stretch.png)
 
@@ -36,14 +36,34 @@ A rigid fence stops an emu over a very short distance, which means a very high f
 
 **Design requirement:** at least 1.84 m of stretch, with an effective stiffness of about 2,100 N/m or lower.
 
+## Result 2: how much the wire must stretch
+
+The fence moves 1.84 m sideways, but the wire itself stretches much less. If the emu hits the middle of a span of length L and the posts don't move, the stretched length is 2√((L/2)² + 1.84²).
+
+![Wire stretch vs. post spacing](figures/fig2_wire_stretch_vs_post_spacing.png)
+
+*Figure 2. Wire stretch needed for 1.84 m of sideways movement at mid-span. With an assumed elastic limit of 0.5% for steel, posts must be at least about 37 m apart for the wire to spring back.*
+
+| Post spacing | Wire stretch |
+|---|---|
+| 5 m | ~24% |
+| 10 m | ~6.6% |
+| 20 m | ~1.7% |
+| 40 m | ~0.4% |
+
+**Takeaway:** plain steel wire doesn't work at close post spacing. It needs either very long spans or something stretchier.
+
 ## Assumptions and limitations
 
 - The emu hits the fence head-on at full speed. This is the worst case.
 - The fence behaves as an ideal linear spring (Hooke's law). A real wire pushed sideways gets stiffer as it deflects, so its peak force would be higher than this model predicts.
 - The 10 g limit is a placeholder, not a measured injury threshold.
+- The 0.5% steel limit is a rough estimate. It depends on the wire and will be replaced with a datasheet value.
+- The posts are rigid, and the wire starts straight with no pre-tension.
 
 ## Next steps
 
-- [ ] Wire strain vs. post spacing
+- [x] Wire stretch vs. post spacing
+- [ ] Wire tension at impact
 - [ ] Compare three fence designs
 - [ ] CAD model of one fence section

@@ -43,8 +43,8 @@ A straight wire with no pre-tension doesn't act like a linear spring. It barely 
 
 | Model | Force | Energy absorbed | Peak force |
 |---|---|---|---|
-| Linear spring | $F = kx$ | $\frac{1}{2}kx^2$ | $\frac{2E}{x} = \frac{7200}{x}$ |
-| Straight wire | $F \approx cx^3$ | $\frac{1}{4}cx^4$ | $\frac{4E}{x} = \frac{14400}{x}$ |
+| Linear spring | $F = kx$ | $\frac{1}{2}kx^2$ | $2E/x = 7200/x$ |
+| Straight wire | $F \approx cx^3$ | $\frac{1}{4}cx^4$ | $4E/x = 14400/x$ |
 
 ![Ideal spring vs. real wire](figures/fig2_spring_vs_real_wire.png)
 
@@ -57,7 +57,7 @@ For the same deflection, the wire doubles the peak force. **The rest of the anal
 The fence moves 3.67 m sideways, but the wire itself stretches much less. If the emu hits the middle of a span of length $L$, the wire deflects by $d = 3.67$ m, and the posts don't move, then:
 
 ```math
-L_{\text{stretched}} = 2\sqrt{\left(\frac{L}{2}\right)^2 + d^2}
+L_{\text{stretched}} = 2\sqrt{(L/2)^2 + d^2}
 ```
 
 ```math
@@ -73,7 +73,7 @@ L_{\text{stretched}} = 2\sqrt{\left(\frac{L}{2}\right)^2 + d^2}
 At full deflection the wire forms a wide, shallow V. Only a small part of its tension points back at the emu, so the tension is much larger than the impact force. With $\theta$ as the angle between the wire and its original line:
 
 ```math
-T = \frac{F}{2\sin\theta}, \qquad \sin\theta = \frac{d}{\sqrt{\left(\frac{L}{2}\right)^2 + d^2}}
+T = \frac{F}{2\sin\theta}, \qquad \sin\theta = \frac{d}{\sqrt{(L/2)^2 + d^2}}
 ```
 
 ![Wire tension vs. post spacing](figures/fig4_wire_tension_vs_post_spacing.png)

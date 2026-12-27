@@ -188,7 +188,7 @@ v_{\text{rebound}} = v \cdot \frac{\sqrt{f^2 + 2ke} - 2f}{\sqrt{2ke}}
 
 Friction lowers the peak force here, even though it adds tension. It absorbs energy from the start, so the fence deflects less, the wire stays at a shallower angle, and less of its pull points at the emu. This stops being true if the clamp is too tight: at about 800 N, the 40 kg emu is over 10 g again.
 
-**Choice: 100 N per spring.** More friction would cut the rebound further, but the springs can't pull back through the clamp once their force drops below $f$, so the fence is left hanging loose. 100 N keeps the sag low while leaving some margin on spring stretch.
+**Target: at least 100 N of friction per spring.** This is the drag on the strap, not how hard the clamp squeezes. Step 9 sets the squeeze at 250 N, which gives 100 N of friction when wet and 150 N when dry. More friction would cut the rebound further, but the springs can't pull back through the clamp once their force drops below $f$, so the fence is left hanging loose. 100 N keeps the sag low while leaving some margin on spring stretch.
 
 The same setup, 6 wires and 100 N per spring, also holds for lighter adults:
 
@@ -231,7 +231,7 @@ As a spring stretches, its strap slides through the pads. A strap was chosen ove
 f = 2\mu N
 ```
 
-Step 8 picked 100 N of friction. A clamp set to exactly that when dry would lose friction in the rain, so the squeeze is sized for wet pads instead. A squeeze of 250 N gives 100 N wet ($\mu = 0.2$) and 150 N dry ($\mu = 0.3$). Both coefficients are assumed.
+Step 8 set a target of at least 100 N of friction. A clamp set to exactly that when dry would lose friction in the rain, so the squeeze is sized for wet pads instead. A squeeze of 250 N gives 100 N wet ($\mu = 0.2$) and 150 N dry ($\mu = 0.3$). Both coefficients are assumed.
 
 | Emu | 6 wires, wet | 6 wires, dry | 7 wires, wet | 7 wires, dry |
 |---|---|---|---|---|

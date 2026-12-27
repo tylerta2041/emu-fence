@@ -2,9 +2,9 @@
 
 In 1932, Australia sent soldiers with machine guns to keep emus off its farmland. The emus won. This project looks at the alternative: a fence that stops an emu without injuring it.
 
-**Status:** in progress. The impact and wire analysis is done. Material choice, design comparison, and CAD are next.
+**Status:** in progress. The impact analysis and design comparison are done. Rebound, contact injury, and CAD are next. This is a paper design: nothing has been built or tested.
 
-**Main finding so far:** a fence made of straight, untensioned wire has to give at least 3.67 m to stay under 10 g. Plain steel wire would need posts about 73 m apart to survive that, so it isn't practical.
+**Main finding so far:** a fence made of straight, untensioned wire has to give at least 3.67 m to stay under 10 g. Plain steel wire would need posts about 73 m apart to survive that, so it isn't practical. Steel wire with garage door springs at the posts works on paper at 10 m spacing, with a peak of about 9 to 10 g.
 
 ## The problem
 
@@ -89,12 +89,63 @@ T = \frac{F}{2\sin\theta}, \qquad \sin\theta = \frac{d}{\sqrt{(L/2)^2 + d^2}}
 
 **Takeaway:** close posts stretch the wire too much, and far posts pull it too hard. At the shortest spacing where steel springs back, the wire carries about five times the impact force. This is the total, so it would be shared if several wires take the hit. A stretchier material or pre-tension is the likely way out.
 
+## Step 5: comparing three designs
+
+At 10 m post spacing, the line has to get about 2.4 m longer. That stretch doesn't have to come from the whole line. A trampoline works the same way: the mat barely stretches, and the springs around the edge do the work.
+
+| Design | Result |
+|---|---|
+| A. All steel wire | Needs posts about 73 m apart. Not practical. |
+| B. All rubber line | Stretches easily, but is so soft it needs a line roughly 10 cm thick (rough estimate). Degrades in sunlight. |
+| **C. Steel wire with a spring at each end** | **Works on paper at 10 m, using springs you can buy.** |
+
+## Step 6: checking Design C
+
+**Spring:** garage door extension spring for an 8 ft door, 140 lb pull (size code 27x48-140). These springs are rated by their pull when stretched by [half the door height](https://shop.ddmgaragedoors.com/pages/garage-door-extension-springs-parts), here 48 in.
+
+| | Value |
+|---|---|
+| Rated stretch | 48 in (1.22 m) |
+| Pull at rated stretch | 140 lb (623 N) |
+| Stiffness, $k$ | about 511 N/m |
+
+With $n$ wires there are $2n$ springs. Setting their stored energy equal to the emu's gives the stretch $s$ of each spring:
+
+```math
+E = 2n \cdot \frac{1}{2}ks^2 \quad\Rightarrow\quad s = \sqrt{\frac{E}{nk}}
+```
+
+The deflection $d$ and peak force on the emu follow from the geometry:
+
+```math
+d = \sqrt{(L/2 + s)^2 - (L/2)^2}, \qquad F = 2nks \cdot \frac{d}{L/2 + s}
+```
+
+| Wires hit | Spring stretch (max 1.22 m) | Deflection | Peak deceleration | Works? |
+|---|---|---|---|---|
+| 4 | 1.33 m | 3.9 m | 8.5 g | No, springs overstretch |
+| 5 | 1.19 m | 3.6 m | 9.1 g | Yes, barely |
+| 6 | 1.08 m | 3.5 m | 9.7 g | Yes |
+| 8 | 0.94 m | 3.2 m | 10.6 g | No, over 10 g |
+
+**Takeaway:** the emu has to load 5 or 6 wires. With fewer, the springs overstretch. With more, the fence is too stiff. The margin is thin either way.
+
+## Would it actually be safe for the emu?
+
+Not proven. Staying under 10 g only covers how quickly the emu stops. Open problems:
+
+- **Rebound.** Springs give the energy back, so this fence would throw the emu backward. It needs damping.
+- **Contact pressure.** Thin wire puts the force on a small area and could cut or tangle the bird. Mesh or wide webbing would spread the load.
+- **Uneven loading.** The check assumes every wire shares the hit equally. A real emu would load some wires more than others.
+- **Spring speed.** Garage door springs are made for slow, repeated motion, not a 13.4 m/s impact.
+
 ## Assumptions and limitations
 
 - The emu hits the fence head-on, at mid-span, at full speed. This is the worst case for speed.
 - The 10 g limit is a placeholder, not a measured injury threshold.
 - The 0.5% steel limit is a rough estimate. It depends on the wire and will be replaced with a datasheet value.
 - The posts are rigid, and the wire starts straight with no pre-tension.
+- In Step 6, the steel wire doesn't stretch, the springs are linear and start slack, and wire and spring mass are ignored.
 - The cubic wire model is a small-angle approximation, so it's less accurate at close post spacing.
 
 ## Next steps
@@ -102,6 +153,8 @@ T = \frac{F}{2\sin\theta}, \qquad \sin\theta = \frac{d}{\sqrt{(L/2)^2 + d^2}}
 - [x] Impact force vs. stretch
 - [x] Replace the ideal spring with a wire model
 - [x] Wire stretch and tension vs. post spacing
-- [ ] Choose a stretchier material
-- [ ] Compare three fence designs
+- [x] Compare three fence designs
+- [ ] Add damping to control rebound
+- [ ] Replace bare wire with mesh or webbing
+- [ ] Find a sourced injury limit to replace the 10 g placeholder
 - [ ] CAD model of one fence section

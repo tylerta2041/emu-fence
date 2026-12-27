@@ -2,9 +2,9 @@
 
 In 1932, Australia sent soldiers with machine guns to keep emus off its farmland. The emus won. This project looks at the alternative: a fence that stops an emu without injuring it.
 
-**Status:** in progress. The impact analysis and design comparison are done. Rebound, contact injury, and CAD are next. This is a paper design: nothing has been built or tested.
+**Status:** in progress. The impact analysis, design comparison, and a first pass at damping are done. Contact injury, a sourced injury limit, and CAD are next. This is a paper design: nothing has been built or tested.
 
-**Main finding so far:** a fence made of straight, untensioned wire has to give at least 3.67 m to stay under 10 g. Plain steel wire would need posts about 73 m apart to survive that, so it isn't practical. Steel wire with garage door springs at the posts works on paper at 10 m spacing, with a peak of about 9 to 10 g.
+**Main finding so far:** a fence made of straight, untensioned wire has to give at least 3.67 m to stay under 10 g. Plain steel wire would need posts about 73 m apart to survive that, so it isn't practical. Steel wire with garage door springs and friction clamps at the posts works on paper at 10 m spacing. With 6 wires loaded, it peaks at about 8 to 9 g for emus from 40 to 60 kg, but still throws them back at about 20 mph.
 
 ## The problem
 
@@ -158,11 +158,44 @@ x = \frac{4E}{F} = \frac{2v^2}{a}
 
 Design C can't adapt to a stricter limit as is. With these springs at 10 m spacing, the lowest peak it can reach without overstretching is about 9 g.
 
+## Step 8: adding friction
+
+Without damping, the springs throw the emu back at close to its impact speed. A friction clamp on each spring turns some of that energy into heat. With a constant friction force $f$ per spring, the energy balance becomes:
+
+```math
+E = 2n\left(\frac{1}{2}ks^2 + fs\right)
+```
+
+The wire tension becomes $T = ks + f$. On the way back, friction works against the spring, so with $e = E/2n$ as the energy per spring, the rebound speed is:
+
+```math
+v_{\text{rebound}} = v \cdot \frac{\sqrt{f^2 + 2ke} - 2f}{\sqrt{2ke}}
+```
+
+![Rebound speed vs. clamp friction](figures/fig5_rebound_vs_clamp_friction.png)
+
+*Figure 5. Rebound speed after a 30 mph impact with 6 wires loaded. The dashed line marks the least friction that keeps a 60 kg emu within the springs' 1.22 m limit, about 57 N.*
+
+| Friction per spring | 40 kg: peak | 40 kg: rebound | 60 kg: stretch | 60 kg: peak | 60 kg: rebound | Sag left in fence |
+|---|---|---|---|---|---|---|
+| 0 N | 9.7 g | 30 mph | 1.33 m (too far) | 8.5 g | 30 mph | none |
+| 57 N | 9.3 g | 24 mph | 1.22 m | 8.3 g | 25 mph | up to 1.1 m |
+| **100 N** | **9.2 g** | **20 mph** | **1.15 m** | **8.1 g** | **21 mph** | **up to 1.4 m** |
+| 200 N | 8.9 g | 10 mph | 0.99 m | 8.0 g | 14 mph | up to 2.0 m |
+| 300 N | 8.9 g | 2 mph | 0.86 m | 7.9 g | 6 mph | up to 2.5 m |
+
+Friction lowers the peak force here, even though it adds tension. It absorbs energy from the start, so the fence deflects less, the wire stays at a shallower angle, and less of its pull points at the emu. This stops being true if the clamp is too tight: at about 800 N, the 40 kg emu is over 10 g again.
+
+**Choice: 100 N per spring.** More friction would cut the rebound further, but the springs can't pull back through the clamp once their force drops below $f$, so the fence is left hanging loose. 100 N keeps the sag low while leaving some margin on spring stretch.
+
+**Takeaway:** with 6 wires and 100 N of friction per spring, the fence stays under 10 g for both a 40 kg and a 60 kg emu on paper. Rebound is lower, but still about 20 mph, so it isn't solved.
+
 ## Would it actually be safe for the emu?
 
 Not proven. Staying under 10 g only covers how quickly the emu stops. Open problems:
 
-- **Rebound.** Springs give the energy back, so this fence would throw the emu backward. It needs damping.
+- **Rebound.** Even with the friction clamps, the fence throws the emu back at about 20 mph.
+- **Repeat hits.** The clamps can leave up to 1.4 m of sag. A second hit on a loose fence hasn't been analyzed.
 - **Contact pressure.** Thin wire puts the force on a small area and could cut or tangle the bird. Mesh or wide webbing would spread the load.
 - **Uneven loading.** The check assumes every wire shares the hit equally. A real emu would load some wires more than others.
 - **Spring speed.** Garage door springs are made for slow, repeated motion, not a 13.4 m/s impact.
@@ -174,6 +207,8 @@ Not proven. Staying under 10 g only covers how quickly the emu stops. Open probl
 - The 0.5% steel limit is a rough estimate. It depends on the wire and will be replaced with a datasheet value.
 - The posts are rigid, and the wire starts straight with no pre-tension.
 - In Step 6, the steel wire doesn't stretch, the springs are linear and start slack, and wire and spring mass are ignored.
+- In Step 8, friction is constant. A real clamp could grab harder at first or slip unevenly.
+- Emus lighter than 40 kg, such as young birds, would feel a higher peak and haven't been checked.
 - The cubic wire model is a small-angle approximation, so it's less accurate at close post spacing.
 
 ## Next steps
@@ -182,7 +217,9 @@ Not proven. Staying under 10 g only covers how quickly the emu stops. Open probl
 - [x] Replace the ideal spring with a wire model
 - [x] Wire stretch and tension vs. post spacing
 - [x] Compare three fence designs
-- [ ] Add damping to control rebound
+- [x] Check a range of emu weights and deceleration limits
+- [x] Add friction damping (first pass)
+- [ ] Reduce rebound and sag further
 - [ ] Replace bare wire with mesh or webbing
 - [ ] Find a sourced injury limit to replace the 10 g placeholder
 - [ ] CAD model of one fence section

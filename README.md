@@ -200,6 +200,8 @@ Not proven. Staying under 10 g only covers how quickly the emu stops. Open probl
 - **Uneven loading.** The check assumes every wire shares the hit equally. A real emu would load some wires more than others.
 - **Spring speed.** Garage door springs are made for slow, repeated motion, not a 13.4 m/s impact.
 
+**The 10 g limit is still assumed.** No measured injury limit for emus or ostriches was found. In a [1969 study](https://saemobilus.sae.org/content/690817), human volunteers stopped at a nominal 10 g had no loss of consciousness or neurological deficit, but peak acceleration at the mouth reached 47.8 g. An emu's long neck could make this worse, so keeping the body under 10 g doesn't show that the neck is safe.
+
 ## Assumptions and limitations
 
 - The emu hits the fence head-on, at mid-span, at full speed. This is the worst case for speed.

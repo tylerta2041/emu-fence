@@ -250,7 +250,7 @@ Spring stretch stays within the 1.22 m limit in every case. The largest is 1.15 
 
 **Not in the model yet:** the plate joining each strap to its wire, the spare strap, the clamp's bolts, and how the mesh attaches.
 
-## Step 10: checking with a simulation
+## Step 10: Checking with a simulation
 
 [`simulate.py`](simulate.py) steps through the impact 0.0001 s at a time instead of using the energy equations. For a 40 kg emu on 6 wires with 100 N of friction, it gives the same peak (9.2 g) and rebound (about 20 mph) as Step 8. With no friction, the emu leaves at the same 30 mph it came in at, so the simulation conserves energy.
 

@@ -7,19 +7,19 @@ v = 13.41      # impact speed, m/s
 def impact(m, n, f):
     """m = emu mass (kg), n = wires hit, f = friction per spring (N)"""
     E = 0.5 * m * v**2
-        # 1. spring stretch s
+    # 1. spring stretch: energy balance solved with the quadratic formula
     a = 0.5 * k
     b = f
     c = -E / (2 * n)
-    s = (-b+sqrt(b**2-4*a*c))/(2*a) # quadratic formula, positive answer
-    # 2. wire tension T
-    T = k*s+f # 511s + 100, but with k and f
-    # 3. fence deflection d
-    d = sqrt((L/2+s)**2-(L/2)**2) # √((5 + s)² − 25), but with L/2
-        # 4. force on the emu F
-    F = 2*n*T*d/(L/2+s) # number of springs × T × d/(5 + s)
-    # 5. return s and the g's
-    g = F/(9.8*m) # F ÷ the emu's weight
+    s = (-b + sqrt(b**2 - 4*a*c)) / (2*a)
+    # 2. wire tension: spring force plus friction
+    T = k*s + f
+    # 3. fence deflection, from the right triangle
+    d = sqrt((L/2 + s)**2 - (L/2)**2)
+    # 4. force on the emu: 2n springs, only the part pointing back at it
+    F = 2*n*T*d / (L/2 + s)
+    # 5. deceleration in g's
+    g = F / (9.8*m)
     return s, g
 
 print("Peak g's      6 wet   6 dry   7 wet   7 dry")

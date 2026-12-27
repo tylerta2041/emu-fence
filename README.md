@@ -14,14 +14,24 @@ A rigid fence stops an emu over a very short distance, which means a very high f
 
 | Input | Value |
 |---|---|
-| Emu mass | 40 kg |
-| Impact speed | 13.4 m/s (30 mph) |
-| Kinetic energy, ½mv² | about 3,600 J |
+| Emu mass, $m$ | 40 kg |
+| Impact speed, $v$ | 13.4 m/s (30 mph) |
+| Kinetic energy, $E = \frac{1}{2}mv^2$ | about 3,600 J |
 | Deceleration limit | 10 g (assumed), or 3,920 N |
 
 ## Step 1: first pass with an ideal spring
 
-The fence absorbs all the energy as a spring: ½kx² = 3,600. Peak force is F = kx. Combining the two, k cancels: **F = 7200 / x**
+The fence absorbs all the energy as a spring with stiffness $k$ and maximum stretch $x$:
+
+```math
+E = \frac{1}{2}kx^2 \quad\Rightarrow\quad k = \frac{2E}{x^2}
+```
+
+Substituting into Hooke's law, $k$ cancels:
+
+```math
+F_{\text{peak}} = kx = \frac{2E}{x} = \frac{7200}{x}
+```
 
 ![Peak force vs. max stretch](figures/fig1_peak_force_vs_stretch.png)
 
@@ -33,8 +43,8 @@ A straight wire with no pre-tension doesn't act like a linear spring. It barely 
 
 | Model | Force | Energy absorbed | Peak force |
 |---|---|---|---|
-| Linear spring | F = kx | ½kx² | 2E/x = 7200/x |
-| Straight wire | F ≈ cx³ | ¼cx⁴ | 4E/x = 14400/x |
+| Linear spring | $F = kx$ | $\frac{1}{2}kx^2$ | $\frac{2E}{x} = \frac{7200}{x}$ |
+| Straight wire | $F \approx cx^3$ | $\frac{1}{4}cx^4$ | $\frac{4E}{x} = \frac{14400}{x}$ |
 
 ![Ideal spring vs. real wire](figures/fig2_spring_vs_real_wire.png)
 
@@ -44,7 +54,15 @@ For the same deflection, the wire doubles the peak force. **The rest of the anal
 
 ## Step 3: how much the wire stretches
 
-The fence moves 3.67 m sideways, but the wire itself stretches much less. If the emu hits the middle of a span of length L and the posts don't move, the stretched length is 2√((L/2)² + 3.67²).
+The fence moves 3.67 m sideways, but the wire itself stretches much less. If the emu hits the middle of a span of length $L$, the wire deflects by $d = 3.67$ m, and the posts don't move, then:
+
+```math
+L_{\text{stretched}} = 2\sqrt{\left(\frac{L}{2}\right)^2 + d^2}
+```
+
+```math
+\text{stretch (\%)} = 100 \cdot \frac{L_{\text{stretched}} - L}{L}
+```
 
 ![Wire stretch vs. post spacing](figures/fig3_wire_stretch_vs_post_spacing.png)
 
@@ -52,7 +70,11 @@ The fence moves 3.67 m sideways, but the wire itself stretches much less. If the
 
 ## Step 4: how hard the wire gets pulled
 
-At full deflection the wire forms a wide, shallow V. Only a small part of its tension points back at the emu, so the tension is much larger than the impact force: T = F / (2 sin θ), where sin θ = 3.67 / √((L/2)² + 3.67²).
+At full deflection the wire forms a wide, shallow V. Only a small part of its tension points back at the emu, so the tension is much larger than the impact force. With $\theta$ as the angle between the wire and its original line:
+
+```math
+T = \frac{F}{2\sin\theta}, \qquad \sin\theta = \frac{d}{\sqrt{\left(\frac{L}{2}\right)^2 + d^2}}
+```
 
 ![Wire tension vs. post spacing](figures/fig4_wire_tension_vs_post_spacing.png)
 

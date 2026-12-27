@@ -1,16 +1,16 @@
 # Emu Exclusion Fence: Impact Analysis
 
-In 1932, Australia sent soldiers with machine guns to keep emus off its farmland. The emus won. This project looks at the alternative: a fence that stops an emu without injuring it.
+In 1932, Australia sent soldiers with machine guns to keep emus off its farmland. The emus won. This project looks at the better alternative: a fence that stops an emu without injuring it.
 
 **Status:** in progress. The impact analysis, damping, and a CAD model of one section are done on paper. Rebound, contact injury, and a sourced injury limit are still open. This is a paper design: nothing has been built or tested.
 
-**Main finding so far:** a fence made of straight, untensioned wire has to give at least 3.67 m to stay under 10 g. Plain steel wire would need posts about 73 m apart to survive that, so it isn't practical. Steel wire with garage door springs and friction clamps at the posts works on paper at 10 m spacing. The final layout peaks at about 8 to 10 g for emus from about 35 to 60 kg, but still throws them back at up to about 20 mph.
+**Main finding so far:** a fence made of straight, untensioned wire has to give at least 3.67 m to stay under 10 g. Plain steel wire would need posts about 73 m apart to survive that, so it isn't practical. Steel wire with garage door springs and friction clamps at the posts works on paper at 10 m spacing. The final layout peaks at about 8 to 10 g for emus from about 35 to 60 kg, but still throws them back at up to about 21 mph.
 
 ![CAD model of one fence section](figures/fig6_fence_section.png)
 
 ## The problem
 
-A rigid fence stops an emu over a very short distance, which means a very high force. A fence that gives spreads the same energy over a longer distance. So how far does it need to give?
+A rigid fence stops an emu over a short distance, which results in a high force. A fence that gives spreads the same energy over a longer distance, reducing force. So how far does it need to give?
 
 ## Inputs
 
@@ -21,7 +21,7 @@ A rigid fence stops an emu over a very short distance, which means a very high f
 | Kinetic energy, $E = \frac{1}{2}mv^2$ | about 3,600 J |
 | Deceleration limit | 10 g (assumed), or 3,920 N |
 
-## Step 1: first pass with an ideal spring
+## Step 1: First pass with an ideal spring
 
 The fence absorbs all the energy as a spring with stiffness $k$ and maximum stretch $x$:
 
@@ -39,7 +39,7 @@ F_{\text{peak}} = kx = \frac{2E}{x} = \frac{7200}{x}
 
 *Figure 1. Peak force on a 40 kg emu hitting the fence at 13.4 m/s, modeled as a linear spring. Staying under an assumed 10 g limit takes at least 1.84 m of stretch.*
 
-## Step 2: correcting the model
+## Step 2: Correcting the model
 
 A straight wire with no pre-tension doesn't act like a linear spring. It barely resists at first, then stiffens quickly. For small angles, its sideways force grows with the cube of deflection.
 
@@ -54,7 +54,7 @@ A straight wire with no pre-tension doesn't act like a linear spring. It barely 
 
 For the same deflection, the wire doubles the peak force. **The rest of the analysis uses the corrected 3.67 m.**
 
-## Step 3: how much the wire stretches
+## Step 3: How much the wire stretches
 
 The fence moves 3.67 m sideways, but the wire itself stretches much less. If the emu hits the middle of a span of length $L$, the wire deflects by $d = 3.67$ m, and the posts don't move, then:
 
@@ -70,7 +70,7 @@ L_{\text{stretched}} = 2\sqrt{(L/2)^2 + d^2}
 
 *Figure 3. Wire stretch needed for 3.67 m of deflection at mid-span. With an assumed elastic limit of 0.5% for steel, posts must be about 73 m apart for the wire to spring back.*
 
-## Step 4: how hard the wire gets pulled
+## Step 4: How hard the wire gets pulled
 
 At full deflection the wire forms a wide, shallow V. Only a small part of its tension points back at the emu, so the tension is much larger than the impact force. With $\theta$ as the angle between the wire and its original line:
 
@@ -89,9 +89,9 @@ T = \frac{F}{2\sin\theta}, \qquad \sin\theta = \frac{d}{\sqrt{(L/2)^2 + d^2}}
 | 40 m | ~1.7% | ~10,900 N |
 | 73 m | ~0.5% | ~19,700 N |
 
-**Takeaway:** close posts stretch the wire too much, and far posts pull it too hard. At the shortest spacing where steel springs back, the wire carries about five times the impact force. This is the total, so it would be shared if several wires take the hit. A stretchier material or pre-tension is the likely way out.
+**Takeaway:** close posts stretch the wire too much, and far posts pull it too hard. At the shortest spacing where steel springs back, the wire carries about five times the impact force. This is the total, so it would be shared if several wires take the hit. That's why the final design adds springs at the ends.
 
-## Step 5: comparing three designs
+## Step 5: Comparing three designs
 
 At 10 m post spacing, the line has to get about 2.4 m longer. That stretch doesn't have to come from the whole line. A trampoline works the same way: the mat barely stretches, and the springs around the edge do the work.
 
@@ -101,7 +101,7 @@ At 10 m post spacing, the line has to get about 2.4 m longer. That stretch doesn
 | B. All rubber line | Stretches easily, but is so soft it needs a line roughly 10 cm thick (rough estimate). Degrades in sunlight. |
 | **C. Steel wire with a spring at each end** | **Works on paper at 10 m, using springs you can buy.** |
 
-## Step 6: checking Design C
+## Step 6: Checking Design C
 
 **Spring:** garage door extension spring for an 8 ft door, 140 lb pull (size code 27x48-140). These springs are rated by their pull when stretched by [half the door height](https://shop.ddmgaragedoors.com/pages/garage-door-extension-springs-parts), here 48 in.
 
@@ -132,7 +132,7 @@ d = \sqrt{(L/2 + s)^2 - (L/2)^2}, \qquad F = 2nks \cdot \frac{d}{L/2 + s}
 
 **Takeaway:** the emu has to load 5 or 6 wires. With fewer, the springs overstretch. With more, the fence is too stiff. The margin is thin either way.
 
-## Step 7: how much the assumptions matter
+## Step 7: How much the assumptions matter
 
 **Emu weight.** Sources disagree. The Denver Zoo lists [30 to 55 kg](https://denverzoo.org/wp-content/uploads/2018/09/Emu.pdf). The Smithsonian's National Zoo lists adult males at [50 to 55 kg, and females about 5 kg heavier](https://nationalzoo.si.edu/animals/emu). A 1964 study of 58 adult emus from Western Australia's northern wheatbelt found an [average of 79.4 lb](https://publish.csiro.au/mu/MU964214), or 36 kg. The 40 kg used in this analysis is slightly above that average, and 60 kg is a heavy bird.
 
@@ -160,7 +160,7 @@ x = \frac{4E}{F} = \frac{2v^2}{a}
 
 Design C can't adapt to a stricter limit as is. With these springs at 10 m spacing, the lowest peak it can reach without overstretching is about 9 g.
 
-## Step 8: adding friction
+## Step 8: Adding friction
 
 Without damping, the springs throw the emu back at close to its impact speed. A friction clamp on each spring turns some of that energy into heat. With a constant friction force $f$ per spring, the energy balance becomes:
 
@@ -186,9 +186,9 @@ v_{\text{rebound}} = v \cdot \frac{\sqrt{f^2 + 2ke} - 2f}{\sqrt{2ke}}
 | 200 N | 8.9 g | 10 mph | 0.99 m | 8.0 g | 14 mph | up to 2.0 m |
 | 300 N | 8.9 g | 2 mph | 0.86 m | 7.9 g | 6 mph | up to 2.5 m |
 
-Friction lowers the peak force here, even though it adds tension. It absorbs energy from the start, so the fence deflects less, the wire stays at a shallower angle, and less of its pull points at the emu. This stops being true if the clamp is too tight: at about 800 N, the 40 kg emu is over 10 g again.
+Friction lowers the peak force here, even though it adds tension. It absorbs energy at impact, so the fence deflects less, the wire stays at a lower angle, and less of its pull points at the emu. This stops being true if the clamp is too tight: at about 800 N, the 40 kg emu is over 10 g again.
 
-**Target: at least 100 N of friction per spring.** This is the drag on the strap, not how hard the clamp squeezes. Step 9 sets the squeeze at 250 N, which gives 100 N of friction when wet and 150 N when dry. More friction would cut the rebound further, but the springs can't pull back through the clamp once their force drops below $f$, so the fence is left hanging loose. 100 N keeps the sag low while leaving some margin on spring stretch.
+**Target: at least 100 N of friction per spring.** This is the drag on the strap, not how hard the clamp squeezes. Step 9 sets the squeeze at 250 N, which gives 100 N of friction when wet and 150 N when dry. More friction would cut the rebound further, but the springs can't pull back through the clamp once their force drops below $f$, so the fence is left loose. 100 N keeps the sag low while leaving some margin on spring stretch.
 
 The same setup, 6 wires and 100 N per spring, also holds for lighter adults:
 
@@ -199,9 +199,9 @@ The same setup, 6 wires and 100 N per spring, also holds for lighter adults:
 | 40 kg | 0.91 m | 9.2 g | 20 mph |
 | 60 kg | 1.15 m | 8.1 g | 21 mph |
 
-**Takeaway:** with 6 wires and 100 N of friction per spring, the fence stays under 10 g for emus from 30 to 60 kg on paper. The margin at 30 kg is very thin. Rebound is lower, but still about 20 mph, so it isn't solved.
+**Takeaway:** with 6 wires and 100 N of friction per spring, the fence stays under 10 g for emus from 30 to 60 kg on paper. The margin at 30 kg is very thin. Rebound is lower, but still about 20 mph, so it isn't fully solved.
 
-## Step 9: fence layout and CAD
+## Step 9: Fence layout and CAD
 
 ![CAD model of one fence section](figures/fig6_fence_section.png)
 
@@ -225,7 +225,7 @@ The same setup, 6 wires and 100 N per spring, also holds for lighter adults:
 
 *Figure 7. The back of one post. Each spring (gray) has a strap (black) running beside it, squeezed between two pads.*
 
-As a spring stretches, its strap slides through the pads. A strap was chosen over a rod because it bends with the wire, and its spare 1.22 m can fold behind the post. Both pads rub, so with clamp squeeze $N$ and friction coefficient $\mu$:
+As a spring stretches, its strap slides through the pads. A strap was chosen over a rod because of its pliability, and its spare 1.22 m can fold behind the post. Both pads rub, so with clamp squeeze $N$ and friction coefficient $\mu$:
 
 ```math
 f = 2\mu N
@@ -250,9 +250,9 @@ Spring stretch stays within the 1.22 m limit in every case. The largest is 1.15 
 
 Not proven. Staying under 10 g only covers how quickly the emu stops. Open problems:
 
-- **Rebound.** Even with the friction clamps, the fence throws the emu back at up to about 20 mph.
+- **Rebound.** Even with the friction clamps, the fence throws the emu back at up to about 21 mph.
 - **Repeat hits.** The clamps can leave up to 1.7 m of sag. A second hit on a loose fence hasn't been analyzed.
-- **Contact pressure.** Thin wire could cut or tangle the bird. The webbing spreads the load, but the pressure on the bird hasn't been calculated.
+- **Contact pressure.** Thin wire may cut or tangle the bird. The webbing spreads the load, but the pressure on the bird hasn't been calculated.
 - **Uneven loading.** The check assumes every wire shares the hit equally. A real emu would load some wires more than others.
 - **Spring speed.** Garage door springs are made for slow, repeated motion, not a 13.4 m/s impact.
 

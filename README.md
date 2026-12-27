@@ -250,6 +250,16 @@ Spring stretch stays within the 1.22 m limit in every case. The largest is 1.15 
 
 **Not in the model yet:** the plate joining each strap to its wire, the spare strap, the clamp's bolts, and how the mesh attaches.
 
+## Step 10: checking with a simulation
+
+[`simulate.py`](simulate.py) steps through the impact 0.0001 s at a time instead of using the energy equations. For a 40 kg emu on 6 wires with 100 N of friction, it gives the same peak (9.2 g) and rebound (about 20 mph) as Step 8. With no friction, the emu leaves at the same 30 mph it came in at, so the simulation conserves energy.
+
+![Deceleration vs. time](figures/fig8_deceleration_vs_time.png)
+
+*Figure 8. Deceleration of a 40 kg emu with 6 wires loaded. The sharp drop is the moment the emu turns around and friction switches direction. A real clamp would round it off.*
+
+The deceleration builds at up to about 47 g per second. The 1969 sled tests ramped at about 250 g per second, so this is a slower ramp, but that doesn't show the neck is safe. This check uses the same assumptions as Step 8, and it ignores the mass of the wires, which would make first contact sharper.
+
 ## Would it actually be safe for the emu?
 
 Not proven. Staying under 10 g only covers how quickly the emu stops. Open problems:

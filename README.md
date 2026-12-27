@@ -130,6 +130,34 @@ d = \sqrt{(L/2 + s)^2 - (L/2)^2}, \qquad F = 2nks \cdot \frac{d}{L/2 + s}
 
 **Takeaway:** the emu has to load 5 or 6 wires. With fewer, the springs overstretch. With more, the fence is too stiff. The margin is thin either way.
 
+## Step 7: how much the assumptions matter
+
+**Emu weight.** The Smithsonian's National Zoo lists adult males at [50 to 55 kg, and females about 5 kg heavier](https://nationalzoo.si.edu/animals/emu). It also says emus can lose up to half their weight while searching for food, so 40 kg is used here as an assumed lean bird and 60 kg as a heavy one.
+
+| Wires hit | 40 kg: stretch | 40 kg: peak | 60 kg: stretch | 60 kg: peak | Works for both? |
+|---|---|---|---|---|---|
+| 5 | 1.19 m | 9.1 g | 1.45 m | 8.0 g | No, 60 kg overstretches |
+| 6 | 1.08 m | 9.7 g | 1.33 m | 8.5 g | No, 60 kg overstretches |
+| 7 | 1.00 m | 10.1 g | 1.23 m | 8.9 g | No, fails both |
+| 8 | 0.94 m | 10.6 g | 1.15 m | 9.3 g | No, 40 kg over 10 g |
+| 9 | 0.88 m | 10.9 g | 1.08 m | 9.7 g | No, 40 kg over 10 g |
+
+**Takeaway:** no single wire count works for both weights.
+
+**Deceleration limit.** The 10 g limit is assumed, so here is what a stricter one would do. For the straight wire model, mass cancels:
+
+```math
+x = \frac{4E}{F} = \frac{2v^2}{a}
+```
+
+| Assumed limit | Deflection needed |
+|---|---|
+| 10 g | 3.7 m |
+| 7 g | 5.2 m |
+| 5 g | 7.3 m |
+
+Design C can't adapt to a stricter limit as is. With these springs at 10 m spacing, the lowest peak it can reach without overstretching is about 9 g.
+
 ## Would it actually be safe for the emu?
 
 Not proven. Staying under 10 g only covers how quickly the emu stops. Open problems:

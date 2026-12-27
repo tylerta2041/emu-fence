@@ -4,7 +4,7 @@ In 1932, Australia sent soldiers with machine guns to keep emus off its farmland
 
 **Status:** in progress. The impact analysis, design comparison, and a first pass at damping are done. Contact injury, a sourced injury limit, and CAD are next. This is a paper design: nothing has been built or tested.
 
-**Main finding so far:** a fence made of straight, untensioned wire has to give at least 3.67 m to stay under 10 g. Plain steel wire would need posts about 73 m apart to survive that, so it isn't practical. Steel wire with garage door springs and friction clamps at the posts works on paper at 10 m spacing. With 6 wires loaded, it peaks at about 8 to 9 g for emus from 40 to 60 kg, but still throws them back at about 20 mph.
+**Main finding so far:** a fence made of straight, untensioned wire has to give at least 3.67 m to stay under 10 g. Plain steel wire would need posts about 73 m apart to survive that, so it isn't practical. Steel wire with garage door springs and friction clamps at the posts works on paper at 10 m spacing. With 6 wires loaded, it peaks at about 8 to 10 g for emus from 30 to 60 kg, but still throws them back at about 20 mph.
 
 ## The problem
 
@@ -15,7 +15,7 @@ A rigid fence stops an emu over a very short distance, which means a very high f
 | Input | Value |
 |---|---|
 | Emu mass, $m$ | 40 kg |
-| Impact speed, $v$ | 13.4 m/s (30 mph) |
+| Impact speed, $v$ | 13.4 m/s ([30 mph](https://denverzoo.org/wp-content/uploads/2018/09/Emu.pdf)) |
 | Kinetic energy, $E = \frac{1}{2}mv^2$ | about 3,600 J |
 | Deceleration limit | 10 g (assumed), or 3,920 N |
 
@@ -132,7 +132,7 @@ d = \sqrt{(L/2 + s)^2 - (L/2)^2}, \qquad F = 2nks \cdot \frac{d}{L/2 + s}
 
 ## Step 7: how much the assumptions matter
 
-**Emu weight.** The Smithsonian's National Zoo lists adult males at [50 to 55 kg, and females about 5 kg heavier](https://nationalzoo.si.edu/animals/emu). It also says emus can lose up to half their weight while searching for food, so 40 kg is used here as an assumed lean bird and 60 kg as a heavy one.
+**Emu weight.** Sources disagree. The Denver Zoo lists [30 to 55 kg](https://denverzoo.org/wp-content/uploads/2018/09/Emu.pdf). The Smithsonian's National Zoo lists adult males at [50 to 55 kg, and females about 5 kg heavier](https://nationalzoo.si.edu/animals/emu). A 1964 study of 58 adult emus from Western Australia's northern wheatbelt found an [average of 79.4 lb](https://publish.csiro.au/mu/MU964214), or 36 kg. The 40 kg used in this analysis is slightly above that average, and 60 kg is a heavy bird.
 
 | Wires hit | 40 kg: stretch | 40 kg: peak | 60 kg: stretch | 60 kg: peak | Works for both? |
 |---|---|---|---|---|---|
@@ -188,7 +188,16 @@ Friction lowers the peak force here, even though it adds tension. It absorbs ene
 
 **Choice: 100 N per spring.** More friction would cut the rebound further, but the springs can't pull back through the clamp once their force drops below $f$, so the fence is left hanging loose. 100 N keeps the sag low while leaving some margin on spring stretch.
 
-**Takeaway:** with 6 wires and 100 N of friction per spring, the fence stays under 10 g for both a 40 kg and a 60 kg emu on paper. Rebound is lower, but still about 20 mph, so it isn't solved.
+The same setup, 6 wires and 100 N per spring, also holds for lighter adults:
+
+| Emu | Spring stretch (max 1.22 m) | Peak | Rebound |
+|---|---|---|---|
+| 30 kg | 0.76 m | 9.9 g | 18 mph |
+| 36 kg (average in the 1964 study) | 0.85 m | 9.4 g | 19 mph |
+| 40 kg | 0.91 m | 9.2 g | 20 mph |
+| 60 kg | 1.15 m | 8.1 g | 21 mph |
+
+**Takeaway:** with 6 wires and 100 N of friction per spring, the fence stays under 10 g for emus from 30 to 60 kg on paper. The margin at 30 kg is very thin. Rebound is lower, but still about 20 mph, so it isn't solved.
 
 ## Would it actually be safe for the emu?
 
@@ -210,7 +219,7 @@ Not proven. Staying under 10 g only covers how quickly the emu stops. Open probl
 - The posts are rigid, and the wire starts straight with no pre-tension.
 - In Step 6, the steel wire doesn't stretch, the springs are linear and start slack, and wire and spring mass are ignored.
 - In Step 8, friction is constant. A real clamp could grab harder at first or slip unevenly.
-- Emus lighter than 40 kg, such as young birds, would feel a higher peak and haven't been checked.
+- Emus lighter than about 30 kg, such as young birds, would go over 10 g.
 - The cubic wire model is a small-angle approximation, so it's less accurate at close post spacing.
 
 ## Next steps

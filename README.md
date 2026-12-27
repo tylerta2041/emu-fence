@@ -207,6 +207,8 @@ The same setup, 6 wires and 100 N per spring, also holds for lighter adults:
 
 *Figure 6. One 10 m section, modeled in Onshape and seen from the side the emu hits. The gray panels stand in for mesh.*
 
+[Open the model in Onshape](https://cad.onshape.com/documents/e6da6edb196c7f0e514a184f/w/4f256ba15c4d1dfea6b7014e/e/79921246d74251e6357b98ff) or [download the STEP file](cad/emu_fence_section.step).
+
 | Part | Size | Basis |
 |---|---|---|
 | Posts | 10 m apart, 0.2 m diameter, 2.0 m above ground and 0.9 m below | [Queensland's emu farming code](https://www.detsi.qld.gov.au/_global/policy-register/policy-register-pdf?getdoc=1967&name=cp-wl-emu.pdf): fence at least 1.9 m tall, line posts at most 10 m apart, timber strainer posts at least 200 mm across and 900 mm deep |

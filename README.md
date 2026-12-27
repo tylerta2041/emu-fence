@@ -2,7 +2,7 @@
 
 In 1932, Australia sent soldiers with machine guns to keep emus off its farmland. The emus won. This project looks at the alternative: a fence that stops an emu without injuring it.
 
-**Status:** in progress. The impact requirement and the wire stretch check are done. Wire tension, design comparison, and CAD are next.
+**Status:** in progress. The impact requirement, wire stretch, and wire tension checks are done. A better wire model, design comparison, and CAD are next.
 
 ## The problem
 
@@ -53,6 +53,23 @@ The fence moves 1.84 m sideways, but the wire itself stretches much less. If the
 
 **Takeaway:** plain steel wire doesn't work at close post spacing. It needs either very long spans or something stretchier.
 
+## Result 3: how hard the wire gets pulled
+
+At full deflection the wire forms a wide, shallow V. Only a small part of its tension points back at the emu, so the tension is much larger than the impact force: T = F / (2 sin θ), where sin θ = 1.84 / √((L/2)² + 1.84²).
+
+![Wire tension vs. post spacing](figures/fig3_wire_tension_vs_post_spacing.png)
+
+*Figure 3. Wire tension at 1.84 m of deflection under the 3,920 N (10 g) load. The dashed line marks the minimum spacing for steel from Figure 2.*
+
+| Post spacing | Wire tension |
+|---|---|
+| 5 m | ~3,300 N |
+| 10 m | ~5,700 N |
+| 20 m | ~10,800 N |
+| 37 m | ~19,800 N |
+
+**Takeaway:** close posts stretch the wire too much, and far posts pull it too hard. At the shortest spacing where steel springs back, the wire carries about five times the impact force. This is the total, so it would be shared if several wires take the hit.
+
 ## Assumptions and limitations
 
 - The emu hits the fence head-on at full speed. This is the worst case.
@@ -64,6 +81,7 @@ The fence moves 1.84 m sideways, but the wire itself stretches much less. If the
 ## Next steps
 
 - [x] Wire stretch vs. post spacing
-- [ ] Wire tension at impact
+- [x] Wire tension at impact
+- [ ] Replace the linear spring with a real wire model
 - [ ] Compare three fence designs
 - [ ] CAD model of one fence section

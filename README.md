@@ -2,7 +2,7 @@
 
 In 1932, Australia sent soldiers with machine guns to keep emus off its farmland. The emus won. This project looks at the better alternative: a fence that stops an emu without injuring it.
 
-**Status:** in progress. The impact analysis, damping, and a CAD model of one section are done on paper. Rebound, contact injury, and a sourced injury limit are still open. This is a paper design: nothing has been built or tested.
+**Status:** in progress. The impact analysis, damping, and a CAD model of one section are done on paper. Rebound, contact injury, and a sourced injury limit are still open. The fence is a paper design and hasn't been built. The one thing tested so far is the friction clamp, dry, in a small home test (Step 11).
 
 **Main finding so far:** a fence made of straight, untensioned wire has to give at least 3.67 m to stay under 10 g. Plain steel wire would need posts about 73 m apart to survive that, so it isn't practical. Steel wire with garage door springs and friction clamps at the posts works on paper at 10 m spacing. The final layout peaks at about 8 to 10 g for emus from about 35 to 60 kg, but still throws them back at up to about 21 mph.
 
@@ -233,7 +233,7 @@ As a spring stretches, its strap slides through the pads. A strap was chosen ove
 f = 2\mu N
 ```
 
-Step 8 set a target of at least 100 N of friction. A clamp set to exactly that when dry would lose friction in the rain, so the squeeze is sized for wet pads instead. A squeeze of 250 N gives 100 N wet ($\mu = 0.2$) and 150 N dry ($\mu = 0.3$). Both coefficients are assumed.
+Step 8 set a target of at least 100 N of friction. A clamp set to exactly that when dry would lose friction in the rain, so the squeeze is sized for wet pads instead. A squeeze of 250 N gives 100 N wet ($\mu = 0.2$) and 150 N dry ($\mu = 0.3$). Both coefficients were assumed. Step 11 tests the dry one. The wet one is still a guess.
 
 | Emu | 6 wires, wet | 6 wires, dry | 7 wires, wet | 7 wires, dry |
 |---|---|---|---|---|
@@ -260,6 +260,43 @@ Spring stretch stays within the 1.22 m limit in every case. The largest is 1.15 
 
 The deceleration builds at up to about 47 g per second. The 1969 sled tests ramped at about 250 g per second, so this is a slower ramp, but that doesn't show the neck is safe. This check uses the same assumptions as Step 8, and it ignores the mass of the wires, which would make first contact sharper.
 
+## Step 11: Testing the friction clamp
+
+The clamp depends on a guess: $\mu = 0.3$ when dry. This test checks it with a small version of the clamp homemade.
+
+![Clamp test setup](figures/fig9_clamp_test_setup.jpg)
+
+*Figure 9. The clamp loaded with 55 lb. The strap comes out from between two layers of mousepad rubber.*
+
+**Setup.** A 1 in wide strap was folded into a U and sandwiched between two layers of mousepad rubber, each wrapped around a cutting board. Weights on top supplied the squeeze $N$. A luggage scale (1 lb marks) pulled on the bend of the U, and the pull $F$ was read just as the strap started to slip. The top board and its rubber weigh about 2 lb, so that is included in the squeeze. Both sides of the strap rub, so:
+
+```math
+\mu = \frac{F}{2N}
+```
+
+| Weight added | Total squeeze, $N$ | Pulls | Average pull, $F$ | $\mu$ |
+|---|---|---|---|---|
+| 0 lb | 2 lb (9 N) | 1 lb | 4 N | 0.25 (rough) |
+| 10 lb | 12 lb (53 N) | 10, 9, 9 lb | 42 N | 0.39 |
+| 25 lb | 27 lb (120 N) | 17, 17, 18 lb | 77 N | 0.32 |
+| 35 lb | 37 lb (165 N) | 23, 23, 22 lb | 101 N | 0.31 |
+| **55 lb** | **57 lb (254 N)** | **35 lb** | **156 N** | **0.31** |
+
+Practice pulls used to work out how to read the scale aren't included.
+
+![Slip force vs. clamp squeeze](figures/fig10_slip_force_vs_squeeze.png)
+
+*Figure 10. Every recorded pull, compared with the $\mu = 0.3$ the design assumed.*
+
+**Takeaway:** at 254 N of squeeze, almost exactly the 250 N the design calls for, the strap slipped at about 156 N. The design assumed 150 N. For these materials, $\mu = 0.3$ was a good guess for a dry clamp.
+
+**What this doesn't show:**
+
+- **Wet friction.** The design is sized for $\mu = 0.2$ in the rain, and that hasn't been tested.
+- **Friction while sliding.** These numbers are for the moment the strap starts to slip. In the fence, the strap keeps sliding, fast, and that friction could be different. In the 10 lb pulls, the force dropped after the slip.
+- **The real materials.** The strap was sold as nylon, but its threads floated in soapy water after being pushed under. Nylon should sink, so it's probably polypropylene. The pads were mousepad rubber.
+- **Repeatability at full squeeze.** The 55 lb test was one pull.
+
 ## Would it actually be safe for the emu?
 
 Not proven. Staying under 10 g only covers how quickly the emu stops. Open problems:
@@ -279,6 +316,7 @@ Not proven. Staying under 10 g only covers how quickly the emu stops. Open probl
 - The 0.5% steel limit is a rough estimate. It depends on the wire and will be replaced with a datasheet value.
 - The posts are rigid, and the wire starts straight with no pre-tension.
 - In Step 6, the steel wire doesn't stretch, the springs are linear and start slack, and wire and spring mass are ignored.
+- The dry friction coefficient (0.3) matches one small test of when the strap starts to slip. The wet one (0.2) is assumed.
 - In Step 8, friction is constant. A real clamp could grab harder at first or slip unevenly.
 - Emus lighter than about 30 to 35 kg, such as young birds, would go over 10 g, depending on how many wires they load.
 - The mass of the wires, webbing, and mesh is ignored. It would add to the force at first contact.
@@ -298,3 +336,6 @@ Not proven. Staying under 10 g only covers how quickly the emu stops. Open probl
 - [ ] Check contact pressure from the webbing
 - [ ] Find a sourced injury limit to replace the 10 g placeholder
 - [x] CAD model of one fence section
+- [x] Test the clamp's dry friction
+- [ ] Test the clamp wet, and measure friction while the strap slides
+- [ ] Test other straps, including one confirmed to be nylon
